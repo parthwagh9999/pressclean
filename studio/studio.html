@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>PressClean Print &amp; Snip Studio</title>
+  <style>
+    :root { --paper-font-size: 16.5px; --paper-max-w: 720px; --paper-pad: 48px; }
+    body { margin: 0; background: #F1F5F9; color: #0F172A; font-family: Georgia, serif; }
+    .bar {
+      position: sticky; top: 0; z-index: 50; background: #0F172A; color: #F8FAFC;
+      padding: 10px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px;
+    }
+    .bar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .bar button, .bar select {
+      border: 1px solid #334155; background: #1E293B; color: #F8FAFC;
+      border-radius: 9999px; padding: 6px 12px; font-weight: 600; font-size: 12px; cursor: pointer;
+    }
+    .bar button:hover { border-color: #64748B; }
+    .bar .pri { background: #10B981; border-color: #10B981; color: #052E16; }
+    .bar .pri:hover { filter: brightness(1.06); }
+    .workspace { display: flex; justify-content: center; gap: 20px; padding: 26px 20px 60px; align-items: flex-start; }
+    .paper {
+      width: 100%; max-width: var(--paper-max-w); background: #FFFFFF; padding: var(--paper-pad);
+      border-radius: 12px; box-shadow: 0 12px 36px rgba(15,23,42,0.08);
+      line-height: 1.72; font-size: var(--paper-font-size); box-sizing: border-box;
+    }
+    .paper.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .paper.tech { font-family: ui-monospace, "SF Mono", Menlo, monospace; line-height: 1.62; }
+    .paper table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92em; }
+    .paper th, .paper td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; }
+    .paper th { background: #F8FAFC; font-weight: 700; }
+    .paper blockquote { border-left: 3px solid #0F766E; margin: 16px 0; padding: 4px 0 4px 16px; color: #334155; }
+    .paper pre { background: #0F172A; color: #F8FAFC; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 0.88em; }
+    .paper code { background: #F1F5F9; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+    .paper pre code { background: transparent; padding: 0; }
+    .paper figure { margin: 18px 0; text-align: center; }
+    .paper img { max-width: 100%; height: auto; border-radius: 8px; }
+    .paper figcaption { font-size: 0.82em; color: #64748B; margin-top: 6px; }
+    .blk { position: relative; border-radius: 6px; transition: outline 0.12s; cursor: pointer; }
+    .blk:hover { outline: 2px dashed #F43F5E; outline-offset: 4px; }
+    .md-drawer {
+      width: 400px; max-height: calc(100vh - 96px); position: sticky; top: 68px;
+      background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: 14px;
+      display: none; flex-direction: column; gap: 10px; font-family: -apple-system, sans-serif;
+      box-shadow: 0 12px 36px rgba(15,23,42,0.22);
+    }
+    .md-drawer.open { display: flex; }
+    .md-drawer pre {
+      margin: 0; flex: 1; overflow: auto; max-height: 62vh; background: #1E293B;
+      padding: 12px; border-radius: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap;
+    }
+    .md-drawer button { border: 1px solid #334155; background: #1E293B; color: #F8FAFC; border-radius: 9999px; padding: 6px 12px; font-weight: 600; font-size: 12px; cursor: pointer; }
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #0F172A; color: #F8FAFC; padding: 8px 16px; border-radius: 9999px;
+      font-family: -apple-system, sans-serif; font-size: 12px; font-weight: 600; opacity: 0; transition: all 0.2s; pointer-events: none; z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media print {
+      .bar, .md-drawer, .toast { display: none !important; }
+      body { background: #fff; }
+      .workspace { padding: 0; }
+      .paper { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+      .blk:hover { outline: none; }
+    }
+    @page { margin: 16mm; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <strong>PressClean Studio · Click any block to snip before printing</strong>
+    <div class="bar-controls">
+      <button id="fontBtn">Style: Editorial Serif</button>
+      <select id="sizeSel" title="Font Size">
+        <option value="14.5px">Text: Small</option>
+        <option value="16.5px" selected>Text: Medium</option>
+        <option value="18.5px">Text: Large</option>
+      </select>
+      <select id="marginSel" title="Page Margins / Width">
+        <option value="compact">Margin: Narrow</option>
+        <option value="normal" selected>Margin: Standard</option>
+        <option value="wide">Margin: Wide</option>
+      </select>
+      <button id="toggleImgBtn">Images: On</button>
+      <button id="undoBtn">Undo Snip</button>
+      <button id="restoreAllBtn">Restore All</button>
+      <button id="resetPrefsBtn">Reset View</button>
+      <button id="mdDrawerBtn">Markdown Preview</button>
+      <button class="pri" id="printBtn">Save as PDF / Print</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <main class="paper" id="paper"></main>
+    <aside class="md-drawer" id="mdDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:13px">Live Markdown (Reflects Snips)</strong>
+        <div style="display:flex;gap:6px">
+          <button id="copyStudioMd">Copy .md</button>
+          <button id="dlStudioMd">Download</button>
+        </div>
+      </div>
+      <pre id="mdOut"></pre>
+    </aside>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="../utils/pressclean_core.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

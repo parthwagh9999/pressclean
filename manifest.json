@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "PressClean \u2014 Clean PDF & Markdown Exporter",
+  "version": "1.0.0",
+  "description": "Export any webpage as a spotless typeset PDF or clean Markdown with Click-to-Snip pre-export editing.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "PressClean"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
