@@ -6,6 +6,16 @@
 
 ![PressClean Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Article Export Popup | 2. Interactive Print Studio |
+| :---: | :---: |
+| ![1. Article Export Popup](docs/01-overview.png)<br>_Toggle YAML front-matter, Copy Markdown, or open Print/PDF Studio._ | ![2. Interactive Print Studio](docs/02-action.png)<br>_Clean paper canvas with clickable paragraph snipping and Undo/Restore._ |
+
+| 3. Block Snip + Markdown Drawer | 4. Restore All & Print PDF |
+| :---: | :---: |
+| ![3. Block Snip + Markdown Drawer](docs/03-controls.png)<br>_Inspect live Markdown output side-by-side while editing blocks._ | ![4. Restore All & Print PDF](docs/04-result.png)<br>_Restore snipped sections cleanly before printing to PDF._ |
+
 ## Overview
 Export any webpage as a spotless typeset PDF or clean Markdown with Click-to-Snip pre-export editing. Built using `Toolbar Action Popup` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -53,6 +63,10 @@ README.md
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
